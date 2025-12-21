@@ -7,7 +7,9 @@ class Bullet(Sprite):
         super().__init__()
         self.screen = ai_game.screen
         self.settings = ai_game.settings
-        self.color = self.settings.bullet_color
+
+
+        # self.color = self.settings.bullet_color
 
         # Создание снаряда в позии (0,0) и назначение правильной позиции.
         self.rect = pygame.Rect(0,0, self.settings.bullet_width,self.settings.bullet_height)
@@ -16,12 +18,32 @@ class Bullet(Sprite):
         # Позиции снаряда хранится в вещественном формате.
         self.y = float(self.rect.y)
 
+        # Определяем цвет снаряда в зависимости от активного бонуса
+        if self.settings.bullet_power_active:
+            self.color = self.settings.bullet_power_color
+            self.is_powered = True
+            self.rect.width = 8
+            self.rect.height = 30
+        else:
+            self.color = self.settings.bullet_color
+            self.is_powered = False
+
     def update(self):
         """Перемещает снаряд вверх по экрану."""
         # Обновление позии снаряда в вещественном формате.
         self.y -= self.settings.bullet_speed
         # Обновление позиции прямоугольника.
         self.rect.y = self.y
+
+        # Если активны усиленные снаряды, меняем цвет и размер
+        # if self.settings.bullet_power_active:
+        #     self.color = self.settings.bullet_power_color
+        #     self.rect.width = 8  # Увеличиваем ширину
+        #     self.rect.height = 30  # Увеличиваем высоту
+        # else:
+        #     self.color = self.settings.bullet_color
+        #     self.rect.width = self.settings.bullet_width
+        #     self.rect.height = self.settings.bullet_height
     
     def draw_bullet(self):
         """Вывод снаряда на экран."""

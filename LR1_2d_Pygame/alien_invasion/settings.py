@@ -25,6 +25,14 @@ class Settings:
         self.speedup_scale = 1.1
         self.score_scale = 1.5
 
+        # Настройки для бонусов
+        self.bonus_speed = 1.0
+        
+        # Настройки для усиленных снарядов
+        self.bullet_power_active = False
+        self.bullet_power_time = 0
+        self.bullet_power_color = (255, 50, 50)  # Красный цвет
+
         self.initialize_dynamic_settings()
 
     def initialize_dynamic_settings(self):
@@ -38,6 +46,10 @@ class Settings:
 
         # fleet_direction = 1 обозначает движение вправо, -1 - влево
         self.fleet_direction = 1
+
+        # Сброс настроек бонусов
+        self.bullet_power_active = False
+        self.bullet_power_time = 0
 
     def increase_speed(self):
         """Уведичивает настройки скорости"""
